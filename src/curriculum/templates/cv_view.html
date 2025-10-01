@@ -1,0 +1,44 @@
+{% extends "base_template.html" %}
+{% block title %}{{ cv.full_name }}{% endblock %}
+{% block content %}
+<h1>{{ cv.full_name }}</h1>
+<p><em>{{ cv.title }}</em></p>
+
+<section><h2>Acerca de mí</h2><p>{{ cv.about_me }}</p></section>
+
+<section><h2>Experiencia</h2>
+{% if cv.experience %}
+  <ul>
+  {% for e in cv.experience %}
+    <li><strong>{{ e.company }}</strong> — {{ e.position }} ({{ e.start_date }} - {{ e.end_date or 'Actual' }})<br>{{ e.description }}</li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No hay experiencia registrada.</p>
+{% endif %}
+</section>
+
+<section><h2>Educación</h2>
+{% if cv.education %}
+  <ul>
+  {% for ed in cv.education %}
+    <li><strong>{{ ed.institution }}</strong> — {{ ed.degree }} ({{ ed.start_date }} - {{ ed.end_date or 'Actual' }})<br>{{ ed.description }}</li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No hay educación registrada.</p>
+{% endif %}
+</section>
+
+<section><h2>Habilidades</h2>
+{% if cv.skills %}
+  <ul>
+  {% for s in cv.skills %}
+    <li>{{ s.name }} — Nivel: {{ s.level }}</li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No hay habilidades registradas.</p>
+{% endif %}
+</section>
+{% endblock %}

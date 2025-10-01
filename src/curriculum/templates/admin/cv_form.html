@@ -1,0 +1,43 @@
+{% extends "base_template.html" %}
+{% block content %}
+<h1>{{ 'Crear CV' if is_new else 'Editar CV' }}</h1>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <p>{{ form.full_name.label }}<br>{{ form.full_name }}</p>
+  <p>{{ form.title.label }}<br>{{ form.title }}</p>
+  <p>{{ form.about_me.label }}<br>{{ form.about_me }}</p>
+
+  <h3>Experiencia</h3>
+  {% for sub in form.experience %}
+  <div class="form-section">
+    <p>{{ sub.company.label }}<br>{{ sub.company }}</p>
+    <p>{{ sub.position.label }}<br>{{ sub.position }}</p>
+    <p>{{ sub.start_date.label }}<br>{{ sub.start_date }}</p>
+    <p>{{ sub.end_date.label }}<br>{{ sub.end_date }}</p>
+    <p>{{ sub.description.label }}<br>{{ sub.description }}</p>
+  </div>
+  {% endfor %}
+
+  <h3>Educación</h3>
+  {% for sub in form.education %}
+  <div class="form-section">
+    <p>{{ sub.institution.label }}<br>{{ sub.institution }}</p>
+    <p>{{ sub.degree.label }}<br>{{ sub.degree }}</p>
+    <p>{{ sub.start_date.label }}<br>{{ sub.start_date }}</p>
+    <p>{{ sub.end_date.label }}<br>{{ sub.end_date }}</p>
+    <p>{{ sub.description.label }}<br>{{ sub.description }}</p>
+  </div>
+  {% endfor %}
+
+  <h3>Habilidades</h3>
+  {% for sub in form.skills %}
+  <div class="form-section">
+    <p>{{ sub.name.label }}<br>{{ sub.name }}</p>
+    <p>{{ sub.level.label }}<br>{{ sub.level }}</p>
+  </div>
+  {% endfor %}
+
+  <p>{{ form.submit }}</p>
+</form>
+<p>.</p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base_template.html" %}
+{% block title %}Hojas de Vida{% endblock %}
+{% block content %}
+<h1>Hojas de Vida</h1>
+{% if cvs %}
+<ul>
+  {% for cv in cvs %}
+    <li><a href="{{ url_for('view_cv', cv_id=cv.id) }}">{{ cv.full_name }} — {{ cv.title }}</a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No hay hojas de vida aún.</p>
+{% endif %}
+{% endblock %}

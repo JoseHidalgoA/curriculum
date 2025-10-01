@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Hojas de Vida{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='base_style.css') }}">
+</head>
+<body>
+<nav>
+  <ul>
+    <li><a href="{{ url_for('index') }}">Inicio</a></li>
+    {% if current_user.is_anonymous %}
+      <li><a href="{{ url_for('login') }}">Login</a></li>
+      <li><a href="{{ url_for('signup') }}">Registro</a></li>
+    {% else %}
+      <li>Hola, {{ current_user.name }}</li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      <li><a href="{{ url_for('create_cv') }}">Crear CV</a></li>
+      <li><a href="{{ url_for('edit_cv') }}">Editar CV</a></li>
+    {% endif %}
+  </ul>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>
